@@ -95,6 +95,12 @@ first for any task. Anchors below are linkable from other KB files (e.g. `GLOSSA
 - <a id="options"></a>**options framework** — the modded-exes settings UI. `options_builder.script`
   builds option trees; `options_modded_exes_*.script` (28 files) declare per-feature options;
   `ui_options_modded_exes.script` renders them. See `modlayer/options-ui.md`.
+- <a id="lua-api"></a>**lua-api** — the KB's catalog of every engine export to Lua (luabind classes and
+  namespaces, the `mcp` table, lua-extensions), one line per export, grouped by area. Entry point
+  `lua-api/_overview.md`. Use it before grepping `src/` for "is there a Lua call that does X".
+- <a id="mcp"></a>**mcp (native MCP server)** — in-engine MCP endpoint (`src/xrGame/mcp/`, game started
+  with `-mcp`) giving agents `lua`, `console`, `cvar_*`, `log_tail`, `status`, `screenshot` and
+  script-registered tools (`mcp.register_tool`). Usage notes: `lua-api/_overview.md`.
 - <a id="luabind"></a>**luabind** — C++↔Lua binding library. Verified: `export_classes()` in
   `script_engine_export.cpp` registers classes via per-class `script_register(L)`; the engine is
   `CScriptEngine` (`src/xrServerEntities/script_engine.cpp`). *(INFERRED — README: "updated luabind".)*

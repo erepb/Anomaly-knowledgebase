@@ -706,10 +706,25 @@ unless you're actually on that branch (`git branch --show-current`).
 - `features/shader-bus.md` — named `bus_<id>` shader lanes written from Lua (`shader_bus.*`), engine/
   cvar/object lanes, console + ImGui monitor; guide `docs/shader_bus.md`. tags: renderer, shaders, lua
 
+### lua-api/ — catalog of engine Lua exports (what exists, what it does)
+- `lua-api/_overview.md` — **start here when you need engine access from Lua** (MCP `lua` tool or a
+  script): routing table by area → file, MCP usage notes (arity is unchecked in release luabind), scope
+  (C++ exports only; Lua-side helpers are elsewhere), `‡` upstream-only marker, regeneration tools in
+  `lua-api/_tools/`. One line per export; mechanics live in the linked flows. tags: lua, luabind,
+  lua-api, mcp
+- Files: `globals`, `level`, `game-hud`, `input-console`, `game-object-core`, `game-object-items`,
+  `game-object-npc`, `game-object-actor-social`, `callbacks`, `weapons`, `items`, `conditions`, `alife`,
+  `server-entities`, `engine-classes`, `vehicles`, `world-objects`, `physics`, `render-fx`, `sound`,
+  `script-attachments`, `ai-planner`, `ai-actions`, `ai-memory`, `ui-windows`, `ui-game-screens`,
+  `math-types`, `files-config`, `imgui`, `multiplayer-legacy` (all `lua-api/<name>.md`). Extracted from
+  `origin/all-in-one-vs2022-wpo` @ `6082a1450` + the native MCP commit; global names verified against a
+  live game 2026-12-08.
+
 ## Quick routing
 
 | Task involves… | Start at |
 |---|---|
+| Which engine function to call from Lua / over the MCP (by area) | `lua-api/_overview.md` |
 | AI behavior in C++ | `engine/xrGame.md` |
 | How an object spawns/updates/dies (the backbone) | `flows/object-lifecycle.md` |
 | Player actor: input/movement/camera/condition/death | `flows/actor.md` |
